@@ -2,7 +2,6 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const assert = require("node:assert");
 
 const ROOT = process.cwd();
 
@@ -23,14 +22,14 @@ const REQUIRED_FILES = [
   "document-organizer.html"
 ];
 
-const REQUIRED_DIRS = [];
-
 function read(file) {
   return fs.readFileSync(path.join(ROOT, file), "utf8");
 }
 
 let failures = 0;
+let totalChecks = 0;
 function check(name, condition) {
+  totalChecks += 1;
   if (!condition) {
     failures += 1;
     console.error(`FAIL: ${name}`);
@@ -49,13 +48,23 @@ const readme = read("README.md");
 check("README has Usage section", /^#+\s*Usage\s*$/m.test(readme));
 check("README has copy-paste command block", /```[\s\S]*?```/.test(readme));
 check("README credits Asdale Dynamics, LLC", /Asdale Dynamics, LLC/.test(readme));
+for (const tool of [
+  "income-log",
+  "deductible-expense-checklist",
+  "quarterly-tax-calendar",
+  "document-organizer"
+]) {
+  check(`README mentions ${tool}`, readme.includes(tool));
+}
 
 // 3. LICENSE has the exact copyright line
 const license = read("LICENSE");
 check("LICENSE has exact MIT copyright line", license.includes("Copyright (c) 2026 Asdale Dynamics, LLC"));
 
-// 4. No stubs or placeholder markers in source files
-const sourceFiles = REQUIRED_FILES.filter(f => f !== "test.js" && (f.endsWith(".md") || f.endsWith(".html") || f.endsWith(".js")));
+// 4. No stubs or placeholder markers in source files (test.js excluded since it holds the markers)
+const sourceFiles = REQUIRED_FILES.filter(
+  f => f !== "test.js" && (f.endsWith(".md") || f.endsWith(".html") || f.endsWith(".js"))
+);
 for (const file of sourceFiles) {
   const content = read(file);
   check(`${file}: no placeholder markers`, !/TODO|PLACEHOLDER|Lorem ipsum|XXX/.test(content));
@@ -69,6 +78,7 @@ for (const file of htmlPages) {
   check(`${file}: has title`, /<title>[\s\S]*<\/title>/.test(content));
   check(`${file}: has @media print`, /@media\s+print/.test(content));
   check(`${file}: no external stylesheet links`, !/<link[^>]+stylesheet[^>]*>/.test(content));
+  check(`${file}: no network fetch`, !/fetch\(|XMLHttpRequest|import\.maps/.test(content));
   check(`${file}: credits Asdale Dynamics, LLC`, /Asdale Dynamics, LLC/.test(content));
   check(`${file}: education-only disclaimer`, /not tax advice/i.test(content));
   check(`${file}: kit band present`, /Free Tax Filing Kit/.test(content));
@@ -99,8 +109,8 @@ for (const date of ["April 15", "June 15", "September 15", "January 15"]) {
 }
 
 if (failures > 0) {
-  console.error(`\n${failures} check(s) failed`);
+  console.error(`\n${failures} of ${totalChecks} check(s) failed`);
   process.exit(1);
 }
 
-console.log(`\nAll ${REQUIRED_FILES.length + 16} checks passed`);
+console.log(`\nAll ${totalChecks} checks passed`);

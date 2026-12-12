@@ -1,14 +1,25 @@
 # Free Tax Filing Kit
 
-A free, printable, no-account tax kit for freelancers and shift workers preparing their own taxes. Print the pages, fill them in by hand all year, and stop scrambling in April.
+A free, printable, no-account tax kit for freelancers and shift workers who are preparing their own taxes. Print the pages, fill them in by hand all year, and stop scrambling in April.
 
-**Includes:** income log, deductible-expense checklist, quarterly-tax calendar, and document organizer. Each page comes as Markdown source and printable HTML.
+Built for people with mixed W-2 and 1099 gig income — nurses who drive rideshare, delivery workers, freelancers, and anyone tracking self-employment income alongside a day job.
 
 **Education only.** This kit helps you organize your records. It is not tax advice. Talk to a tax professional about your situation.
 
+## What's inside
+
+| Page | What it's for | How to use it |
+|------|---------------|---------------|
+| `income-log.html` | Log every payment from freelance, gig, and shift work | Fill in one row per payment all year; total the Amount column at year's end |
+| `deductible-expense-checklist.html` | Check off work expenses you may be able to deduct | Check each expense you paid, keep the receipts, note the amounts |
+| `quarterly-tax-calendar.html` | Estimated tax due dates and key filing dates | Mark Q1–Q4 due dates and W-2 / 1099 deadlines on your calendar |
+| `document-organizer.html` | Gather W-2s, 1099s, receipts, and IDs in one place | Check off each document as you receive it; file in a "Taxes <year>" folder |
+
+Every page is available as Markdown source (`.md`) and printable HTML (`.html`).
+
 ## Usage
 
-Open any page in your browser and print it:
+Open any page in your browser, then print it:
 
 ```bash
 # macOS
@@ -30,20 +41,13 @@ start quarterly-tax-calendar.html
 start document-organizer.html
 ```
 
-Then press `Ctrl+P` (or `Cmd+P` on Mac), or click the **Print this page** button on each page. Print all four pages and fill them in throughout the year.
+Then press `Ctrl+P` (or `Cmd+P` on a Mac), or click the **Print this page** button on each page. Print all four pages and fill them in throughout the year.
 
-## Files
+There is no account to create and nothing to install.
 
-| Markdown source | Printable HTML | What it is |
-|---|---|---|
-| `income-log.md` | `income-log.html` | Log every payment from freelance, gig, and shift work |
-| `deductible-expense-checklist.md` | `deductible-expense-checklist.html` | Check off work expenses and keep receipts |
-| `quarterly-tax-calendar.md` | `quarterly-tax-calendar.html` | Estimated tax due dates and key filing dates |
-| `document-organizer.md` | `document-organizer.html` | Gather W-2s, 1099s, receipts, and IDs in one folder |
+## Verify it works
 
-## Tests
-
-This kit is plain Markdown and HTML with no build step. Verify everything offline:
+This kit is plain Markdown and HTML with no build step. Run the offline test suite:
 
 ```bash
 npm test
