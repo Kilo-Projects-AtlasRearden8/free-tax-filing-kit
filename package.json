@@ -1,0 +1,18 @@
+{
+  "name": "free-tax-filing-kit",
+  "version": "1.0.0",
+  "description": "Free printable tax kit for freelancers and shift workers: income log, deductible-expense checklist, quarterly-tax calendar, document organizer. Markdown source and printable HTML. Education only, not tax advice.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dylanasdale/free-tax-filing-kit"
+  },
+  "author": "Asdale Dynamics, LLC",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "keywords": ["taxes", "freelance", "gig", "printable", "checklist"],
+  "engines": {
+    "node": ">=18"
+  }
+}
